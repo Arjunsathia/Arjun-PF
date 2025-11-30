@@ -1,14 +1,4 @@
-import './styles/global.css';
-import './styles/shared.css';
-import './styles/hero.css';
-import './styles/about.css';
-import './styles/services.css';
-import './styles/skills.css';
-import './styles/experience.css';
-import './styles/work.css';
-import './styles/blog.css';
-import './styles/contact.css';
-import './styles/footer.css';
+
 import { useState, useEffect } from 'react';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
@@ -70,7 +60,7 @@ function App() {
   };
 
   return (
-    <div className="app-container">
+    <div className="relative min-h-screen bg-premium-gradient text-white overflow-x-hidden" style={{ backgroundSize: '15px 15px, 15px 15px, 100% 100%', backgroundAttachment: 'fixed, fixed, scroll' }}>
       <ChatWidget />
       <Navigation 
         sections={sections} 

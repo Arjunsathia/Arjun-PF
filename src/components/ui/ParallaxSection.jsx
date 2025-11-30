@@ -29,7 +29,7 @@ const ParallaxSection = ({ id, className, contentClassName = "", children }) => 
             trigger: sectionRef.current,
             start: "top 75%", // Trigger earlier for better visibility
             end: "bottom 20%",
-            toggleActions: "play none none reverse"
+            toggleActions: "play reverse play reverse"
           }
         }
       );
@@ -42,12 +42,12 @@ const ParallaxSection = ({ id, className, contentClassName = "", children }) => 
     <section 
       id={id} 
       ref={sectionRef}
-      className={`parallax-section ${className}`}
+      className={`relative w-full ${className}`}
       style={{ scrollMarginTop: '0px' }}
     >
       <div 
         ref={contentRef} 
-        className={`section-content ${contentClassName}`}
+        className={`relative w-full h-full ${contentClassName}`}
       >
         {children}
       </div>
