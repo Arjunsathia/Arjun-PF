@@ -27,14 +27,14 @@ const Hero = ({ scrollToSection }) => {
       >
         <div className="flex-1 h-[50vh] relative flex justify-center items-center overflow-hidden md:h-screen md:justify-end group">
           <div className="relative w-full h-full max-w-[800px]">
-            <img src={heroImage} alt="Portfolio Portrait" className="w-full h-full object-cover opacity-85 contrast-[1.1] saturate-[1.1] transition-transform duration-700 ease-out group-hover:scale-[1.02]" />
+            <img src={heroImage} alt="Portfolio Portrait" className="w-full h-full object-cover opacity-85 transition-transform duration-700 ease-out group-hover:scale-[1.02]" />
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/60 to-black pointer-events-none md:bg-gradient-to-r"></div>
           </div>
         </div>
         
         <div className="flex-1 p-16 flex flex-col justify-center items-start relative z-20 bg-black max-md:p-6 max-md:items-center max-md:text-center">
           <div className="max-w-[680px]">
-            <h1 className="font-mono text-[4.5rem] leading-[0.9] font-black italic mb-6 tracking-wide text-white uppercase max-w-full md:text-[6rem] max-md:text-[2.5rem]">
+            <h1 className="font-mono text-[4.5rem] leading-[0.9] font-black italic mb-6 tracking-wide text-white uppercase max-w-full md:text-[6rem] max-md:text-[2rem] max-sm:text-[1.8rem]">
               <motion.span 
                 style={{ display: 'inline-block', marginRight: '0.5rem' }}
                 initial={{ x: 100, opacity: 0 }}

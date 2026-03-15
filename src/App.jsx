@@ -60,7 +60,7 @@ function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-premium-gradient text-white overflow-x-hidden" style={{ backgroundSize: '15px 15px, 15px 15px, 100% 100%', backgroundAttachment: 'fixed, fixed, scroll' }}>
+    <div className="relative min-h-screen bg-premium-gradient text-white overflow-x-hidden" style={{ backgroundSize: '15px 15px, 15px 15px, 100% 100%' }}>
       <ChatWidget />
       <Navigation 
         sections={sections} 

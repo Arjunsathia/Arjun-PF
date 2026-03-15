@@ -31,6 +31,24 @@ const Navigation = ({ activeSection, scrollToSection, sections }) => {
           ))}
         </div>
       </nav>
+
+      {/* Mobile Navigation */}
+      <nav className="fixed bottom-0 left-0 right-0 z-[100] bg-[#050505]/95 backdrop-blur-md border-t border-white/10 px-4 py-3 lg:hidden safe-area-bottom">
+        <div className="flex justify-between items-center max-w-[500px] mx-auto overflow-x-auto gap-4 scrollbar-hide">
+          {sections.map((section) => (
+            <button
+              key={section.id}
+              onClick={() => scrollToSection(section.id)}
+              className={`relative flex flex-col items-center justify-center bg-transparent border-none cursor-pointer p-2 min-w-[60px] group ${activeSection === section.id ? 'text-primary' : 'text-gray-400'}`}
+            >
+              <div className={`w-1 h-1 rounded-full mb-1 transition-all duration-300 ${activeSection === section.id ? 'bg-primary scale-100' : 'bg-transparent scale-0 group-hover:bg-white group-hover:scale-100'}`}></div>
+              <span className={`text-[10px] uppercase font-bold tracking-wider transition-colors duration-300 ${activeSection === section.id ? 'text-primary' : 'group-hover:text-white'}`}>
+                {section.label}
+              </span>
+            </button>
+          ))}
+        </div>
+      </nav>
     </>
   );
 };
