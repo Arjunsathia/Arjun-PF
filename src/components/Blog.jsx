@@ -2,8 +2,13 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import ParallaxSection from './ui/ParallaxSection';
 
-const BlogCard = ({ date, title, excerpt, image, category, readTime, index }) => (
-  <motion.article 
+const MotionArticle = motion.article;
+const MotionButton = motion.button;
+const MotionH2 = motion.h2;
+const MotionSpan = motion.span;
+
+const BlogCard = ({ date, title, excerpt, image, category, readTime, index, onDiscuss }) => (
+  <MotionArticle 
     className="bg-white/2 border border-white/5 rounded-2xl overflow-hidden transition-all duration-400 flex flex-col h-full group hover:-translate-y-2 hover:bg-white/5 hover:border-primary/30 hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.5)] max-lg:flex-none max-lg:w-[45vw] max-lg:snap-center max-lg:h-auto max-lg:min-h-full max-md:w-[85vw]"
     initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
@@ -11,7 +16,13 @@ const BlogCard = ({ date, title, excerpt, image, category, readTime, index }) =>
     viewport={{ once: true }}
   >
     <div className="relative w-full aspect-video overflow-hidden">
-      <img src={image} alt={title} className="w-full h-full object-cover transition-transform duration-600 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:scale-105" />
+      <img
+        src={image}
+        alt={title}
+        loading="lazy"
+        decoding="async"
+        className="w-full h-full object-cover transition-transform duration-600 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:scale-105"
+      />
       <span className="absolute top-4 left-4 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full font-sans text-xs text-white uppercase tracking-wider border border-white/10">{category}</span>
     </div>
     
@@ -24,14 +35,18 @@ const BlogCard = ({ date, title, excerpt, image, category, readTime, index }) =>
       <h3 className="font-mono text-2xl leading-tight text-white mb-4 transition-colors duration-300 group-hover:text-primary max-lg:text-[1.35rem] max-sm:text-[1.25rem]">{title}</h3>
       <p className="font-sans text-base leading-relaxed text-gray-400 mb-8 flex-1 max-sm:text-[0.9rem] max-sm:line-clamp-3 max-sm:mb-6">{excerpt}</p>
       
-      <a href="#" className="inline-flex items-center gap-2 font-sans font-semibold text-white text-sm transition-all duration-300 group-hover:gap-3 group-hover:text-primary">
-        Read Article <ArrowRight size={16} />
-      </a>
+      <MotionButton
+        type="button"
+        onClick={onDiscuss}
+        className="inline-flex items-center gap-2 border-none bg-transparent p-0 text-left font-sans text-sm font-semibold text-white transition-all duration-300 group-hover:gap-3 group-hover:text-primary"
+      >
+        Discuss This Idea <ArrowRight size={16} />
+      </MotionButton>
     </div>
-  </motion.article>
+  </MotionArticle>
 );
 
-const Blog = () => {
+const Blog = ({ scrollToSection }) => {
   const posts = [
     {
       date: "Nov 28, 2024",
@@ -62,28 +77,29 @@ const Blog = () => {
   return (
     <ParallaxSection id="blog" className="relative py-20 px-8 min-h-screen flex flex-col justify-center max-lg:py-16 max-lg:px-0 max-lg:overflow-hidden max-md:py-16 max-md:min-h-0">
       <div className="text-center mb-16 max-lg:px-8 max-lg:mb-12 max-md:px-6 max-md:text-center">
-        <motion.span 
+        <MotionSpan 
           className="font-syne font-bold uppercase tracking-widest text-primary text-sm mb-4 inline-block"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
         >
           Thoughts & Ideas
-        </motion.span>
-        <motion.h2 
+        </MotionSpan>
+        <MotionH2 
           className="font-serif text-[3.5rem] font-bold text-white leading-[1.1] mb-2 max-md:text-[2.25rem] max-sm:text-[2rem]"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
         >
           Latest <span className="bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent">Insights</span>
-        </motion.h2>
+        </MotionH2>
       </div>
 
       <div className="grid grid-cols-1 gap-10 max-w-[1200px] mx-auto md:grid-cols-2 xl:grid-cols-3 max-lg:flex max-lg:overflow-x-auto max-lg:gap-6 max-lg:px-8 max-lg:pb-8 max-lg:snap-x max-lg:snap-mandatory max-lg:scrollbar-hide max-md:px-6 max-md:gap-4">
         {posts.map((post, index) => (
           <BlogCard 
-            key={index}
+            key={post.title}
             index={index}
+            onDiscuss={() => scrollToSection('contact')}
             {...post}
           />
         ))}

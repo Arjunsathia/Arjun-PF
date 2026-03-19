@@ -2,9 +2,15 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import ParallaxSection from './ui/ParallaxSection';
 
-const WorkCard = ({ title, category, image, index }) => (
-  <motion.div 
-    className="relative rounded-2xl overflow-hidden cursor-pointer aspect-[4/5] group max-lg:flex-none max-lg:w-[45vw] max-lg:snap-center max-lg:aspect-[3/4] max-md:w-[85vw] max-md:aspect-[4/5]"
+const MotionButton = motion.button;
+const MotionDiv = motion.div;
+const MotionH2 = motion.h2;
+const MotionImg = motion.img;
+const MotionSpan = motion.span;
+
+const WorkCard = ({ title, category, image, index, onExplore }) => (
+  <MotionDiv 
+    className="relative aspect-[4/5] overflow-hidden rounded-2xl group max-lg:flex-none max-lg:w-[45vw] max-lg:snap-center max-lg:aspect-[3/4] max-md:w-[85vw] max-md:aspect-[4/5]"
     initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
     transition={{ delay: index * 0.1 }}
@@ -12,9 +18,11 @@ const WorkCard = ({ title, category, image, index }) => (
     whileHover="hover"
   >
     <div className="w-full h-full relative overflow-hidden">
-      <motion.img 
+      <MotionImg 
         src={image} 
         alt={title} 
+        loading="lazy"
+        decoding="async"
         className="w-full h-full object-cover transition-transform duration-600 ease-[cubic-bezier(0.33,1,0.68,1)]"
         variants={{
           hover: { scale: 1.1 }
@@ -23,7 +31,7 @@ const WorkCard = ({ title, category, image, index }) => (
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-60 transition-opacity duration-400 group-hover:opacity-90 max-lg:opacity-100 max-lg:bg-gradient-to-t max-lg:from-black/90 max-lg:via-black/50 max-lg:to-transparent"></div>
       
-      <motion.div 
+      <MotionDiv 
         className="absolute bottom-0 left-0 right-0 p-8 z-20 max-lg:opacity-100 max-lg:translate-y-0 max-lg:p-6"
         variants={{
           hover: { y: 0, opacity: 1 }
@@ -36,19 +44,22 @@ const WorkCard = ({ title, category, image, index }) => (
         </div>
         <div className="flex justify-between items-end">
           <h3 className="font-mono text-[1.75rem] text-white leading-[1.1] m-0 max-lg:text-[1.5rem] max-md:text-[1.35rem]">{title}</h3>
-          <motion.button 
+          <MotionButton 
+            type="button"
+            onClick={onExplore}
+            aria-label={`Start a project inspired by ${title}`}
             className="w-12 h-12 rounded-full bg-white text-black border-none flex items-center justify-center cursor-pointer transition-all duration-300 max-lg:w-10 max-lg:h-10"
             whileHover={{ rotate: 45, scale: 1.1 }}
           >
             <ArrowUpRight size={20} />
-          </motion.button>
+          </MotionButton>
         </div>
-      </motion.div>
+      </MotionDiv>
     </div>
-  </motion.div>
+  </MotionDiv>
 );
 
-const Work = () => {
+const Work = ({ scrollToSection }) => {
   const projects = [
     {
       title: "Neon Finance",
@@ -85,28 +96,29 @@ const Work = () => {
   return (
     <ParallaxSection id="work" className="relative py-20 px-8 min-h-screen flex flex-col justify-center max-lg:py-16 max-lg:px-0 max-lg:overflow-hidden max-md:py-16 max-md:min-h-0">
       <div className="text-center mb-16 max-lg:px-8 max-lg:mb-12 max-md:px-6 max-md:text-center">
-        <motion.span 
+        <MotionSpan 
           className="font-syne font-bold uppercase tracking-widest text-primary text-sm mb-4 inline-block"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
         >
           Portfolio
-        </motion.span>
-        <motion.h2 
+        </MotionSpan>
+        <MotionH2 
           className="font-serif text-[3.5rem] font-bold text-white leading-[1.1] mb-2 max-md:text-[2.25rem] max-sm:text-[2rem]"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
         >
           Selected <span className="bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent">Works</span>
-        </motion.h2>
+        </MotionH2>
       </div>
 
       <div className="grid grid-cols-1 gap-8 max-w-[1200px] mx-auto md:grid-cols-2 xl:grid-cols-3 max-lg:flex max-lg:overflow-x-auto max-lg:gap-6 max-lg:px-8 max-lg:pb-8 max-lg:snap-x max-lg:snap-mandatory max-lg:scrollbar-hide max-md:px-6 max-md:gap-4">
         {projects.map((project, index) => (
           <WorkCard 
-            key={index}
+            key={project.title}
             index={index}
+            onExplore={() => scrollToSection('contact')}
             {...project}
           />
         ))}

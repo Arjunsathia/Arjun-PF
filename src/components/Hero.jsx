@@ -1,10 +1,22 @@
 import { ArrowUpRight } from 'lucide-react';
 import heroImage from '../assets/IMG_20251129_164531.png';
 import { useRef } from 'react';
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform, useSpring } from 'framer-motion';
+
+const heroStats = [
+  { value: '03+', label: 'Experience' },
+  { value: '20+', label: 'Projects' },
+  { value: '100%', label: 'Clients' },
+];
+
+const ctaBaseClass = 'group relative inline-flex min-h-[50px] max-w-[260px] min-w-[148px] flex-1 cursor-pointer items-center justify-center gap-3 border px-5 py-3 text-[0.78rem] font-bold uppercase tracking-[0.16em] transition-all duration-300 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] [-webkit-tap-highlight-color:transparent] sm:min-h-[56px] sm:w-auto sm:max-w-none sm:min-w-0 sm:flex-none sm:px-10 sm:py-4 sm:text-base sm:tracking-widest -skew-x-[15deg] rounded-none';
+const MotionDiv = motion.div;
+const MotionSpan = motion.span;
+const MotionP = motion.p;
 
 const Hero = ({ scrollToSection }) => {
   const ref = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"]
@@ -20,101 +32,107 @@ const Hero = ({ scrollToSection }) => {
   const opacity = useTransform(smoothProgress, [0, 0.5], [1, 0]);
 
   return (
-    <section id="hero" ref={ref} className="min-h-screen relative overflow-hidden">
-      <motion.div 
-        className="min-h-screen relative z-10 p-0 flex flex-col w-full bg-black md:flex-row md:items-center" 
-        style={{ y, opacity }}
+    <section id="hero" ref={ref} className="relative overflow-hidden bg-black min-h-[100svh] md:min-h-screen">
+      <MotionDiv 
+        className="relative z-10 flex min-h-[100svh] w-full flex-col gap-8 bg-black sm:gap-10 md:min-h-screen md:flex-row md:items-stretch md:gap-0"
+        style={shouldReduceMotion ? undefined : { y, opacity }}
       >
-        <div className="flex-1 h-[50vh] relative flex justify-center items-center overflow-hidden md:h-screen md:justify-end group">
-          <div className="relative w-full h-full max-w-[800px]">
-            <img src={heroImage} alt="Portfolio Portrait" className="w-full h-full object-cover opacity-85 transition-transform duration-700 ease-out group-hover:scale-[1.02]" />
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/60 to-black pointer-events-none md:bg-gradient-to-r"></div>
+        <div className="group relative flex w-full items-end justify-center overflow-hidden md:min-h-screen md:flex-1 md:items-center md:justify-end">
+          <div className="relative h-[47svh] min-h-[340px] max-h-[500px] w-full max-w-[800px] sm:h-[49svh] sm:min-h-[380px] sm:max-h-[560px] md:h-full md:min-h-screen md:max-h-none">
+            <img
+              src={heroImage}
+              alt="Portfolio Portrait"
+              fetchPriority="high"
+              decoding="async"
+              draggable="false"
+              className="h-full w-full object-cover object-[center_18%] opacity-[0.92] transition-transform duration-700 ease-out group-hover:scale-[1.02] sm:object-[center_16%] md:object-center"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/0 via-black/18 via-[64%] to-black/95 md:bg-gradient-to-r md:from-black/5 md:via-black/35 md:to-black"></div>
           </div>
         </div>
         
-        <div className="flex-1 p-16 flex flex-col justify-center items-start relative z-20 bg-black max-md:p-6 max-md:items-center max-md:text-center">
-          <div className="max-w-[680px]">
-            <h1 className="font-mono text-[4.5rem] leading-[0.9] font-black italic mb-6 tracking-wide text-white uppercase max-w-full md:text-[6rem] max-md:text-[2rem] max-sm:text-[1.8rem]">
-              <motion.span 
-                style={{ display: 'inline-block', marginRight: '0.5rem' }}
-                initial={{ x: 100, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-              >
-                Digital
-              </motion.span>
-              <motion.span 
-                style={{ display: 'inline-block' }}
-                initial={{ x: 100, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
-              >
-                Craft,
-              </motion.span>
-              <motion.span 
-                className="font-mono italic font-black uppercase block text-[1em] mt-0 bg-gradient-to-b from-[#D23F3F] via-[#D23F3F] to-[#4a0f0f] bg-clip-text text-transparent text-[#D23F3F]"
+        <div className="relative z-20 flex flex-1 items-start bg-black px-5 pb-10 pt-12 sm:px-8 sm:pb-14 sm:pt-14 md:items-center md:px-16 md:py-16">
+          <div className="mx-auto mt-6 flex w-full max-w-[680px] flex-col items-center text-center sm:mt-7 md:mt-0 md:mx-0 md:items-start md:text-left">
+            <h1 className="mb-4 max-w-full font-mono text-[clamp(2rem,10vw,6rem)] font-black italic uppercase leading-[0.86] tracking-[0.03em] text-white sm:mb-5 md:tracking-[0.08em]">
+              <span className="block whitespace-nowrap">
+                <MotionSpan 
+                  className="mr-3 inline-block"
+                  initial={{ x: 100, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+                >
+                  Digital
+                </MotionSpan>
+                <MotionSpan 
+                  className="inline-block"
+                  initial={{ x: 100, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
+                >
+                  Craft
+                </MotionSpan>
+              </span>
+              <MotionSpan 
+                className="mt-1 block bg-gradient-to-b from-[#D23F3F] via-[#D23F3F] to-[#4a0f0f] bg-clip-text font-mono text-[1em] font-black text-transparent"
                 initial={{ x: 100, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
                 transition={{ duration: 0.8, ease: "easeOut", delay: 0.6 }}
               >
                 Refined
-              </motion.span>
+              </MotionSpan>
             </h1>
             
-            <motion.p 
-              className="font-mono text-xl text-gray-400 mb-10 leading-relaxed max-w-[520px] font-light"
+            <MotionP 
+              className="mb-5 max-w-[32rem] font-mono text-[0.95rem] font-light leading-7 text-gray-400 sm:mb-6 sm:text-base md:mb-10 md:text-xl"
               initial={{ y: 30, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.9 }}
             >
               I transform ideas into high-performance, pixel-perfect web interfaces. 
               Focusing on modern aesthetics and seamless user interactions to leave a lasting impression.
-            </motion.p>
+            </MotionP>
 
-            <motion.div 
-              className="flex gap-8 items-center mb-12 max-md:flex-col max-md:w-full max-md:gap-6"
+            <MotionDiv 
+              className="order-3 flex w-full flex-row flex-wrap justify-center gap-3 md:order-none md:mb-10 md:justify-start md:gap-4"
               initial={{ y: 50, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.6, delay: 1.2 }}
             >
               <button 
-                className="relative px-10 py-4 text-base font-bold rounded-none cursor-pointer transition-all duration-300 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] font-sans tracking-widest inline-flex items-center justify-center gap-3 uppercase -skew-x-[15deg] max-md:w-full max-md:skew-x-0 max-md:rounded bg-white text-black border-none hover:-skew-x-[15deg] hover:-translate-y-1.5 hover:-translate-x-0.5 hover:shadow-[8px_8px_0px_#8B0000] hover:bg-white hover:text-black max-md:hover:translate-y-[-4px] max-md:hover:shadow-lg group" 
+                className={`${ctaBaseClass} border-none bg-white text-black hover:-translate-x-0.5 hover:-translate-y-1.5 hover:bg-white hover:text-black hover:shadow-[8px_8px_0px_#8B0000]`}
                 onClick={() => scrollToSection('work')}
               >
-                <span className="skew-x-[15deg] max-md:skew-x-0 flex items-center gap-2">
-                  Explore Work <ArrowUpRight size={20} className="transition-transform duration-300 ease-out group-hover:skew-x-[15deg] group-hover:translate-x-1" />
+                <span className="flex skew-x-[15deg] items-center gap-2">
+                  Explore Work <ArrowUpRight size={18} className="transition-transform duration-300 ease-out group-hover:translate-x-1" />
                 </span>
               </button>
               <button 
-                className="relative px-10 py-4 text-base font-bold rounded-none cursor-pointer transition-all duration-300 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] font-sans tracking-widest inline-flex items-center justify-center gap-3 uppercase -skew-x-[15deg] max-md:w-full max-md:skew-x-0 max-md:rounded bg-transparent text-white border border-white/30 hover:-skew-x-[15deg] hover:-translate-y-1.5 hover:-translate-x-0.5 hover:shadow-[8px_8px_0px_#8B0000] hover:border-[#8B0000] hover:bg-[#1a0505] hover:text-white max-md:hover:translate-y-[-4px] max-md:hover:shadow-lg" 
+                className={`${ctaBaseClass} border border-white/30 bg-transparent text-white hover:-translate-x-0.5 hover:-translate-y-1.5 hover:border-[#8B0000] hover:bg-[#1a0505] hover:text-white hover:shadow-[8px_8px_0px_#8B0000]`}
                 onClick={() => scrollToSection('contact')}
               >
-                <span className="skew-x-[15deg] max-md:skew-x-0">Contact Me</span>
+                <span className="skew-x-[15deg]">Contact Me</span>
               </button>
-            </motion.div>
+            </MotionDiv>
 
-            <motion.div 
-              className="flex gap-14 mb-12 pt-6 border-t border-white/10 max-md:justify-center max-md:gap-8 max-md:w-full"
+            <MotionDiv 
+              className="order-2 mb-6 grid w-full grid-cols-3 gap-2 border-t border-white/10 pt-5 sm:gap-3 md:order-none md:mb-0 md:pt-6"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 1.5 }}
             >
-              <div className="flex flex-col gap-2">
-                <span className="font-serif text-[2.5rem] font-normal italic text-white leading-none">03+</span>
-                <span className="font-sans text-xs text-gray-400 uppercase tracking-[2px] font-medium">Years Exp.</span>
-              </div>
-              <div className="flex flex-col gap-2">
-                <span className="font-serif text-[2.5rem] font-normal italic text-white leading-none">20+</span>
-                <span className="font-sans text-xs text-gray-400 uppercase tracking-[2px] font-medium">Projects</span>
-              </div>
-              <div className="flex flex-col gap-2">
-                <span className="font-serif text-[2.5rem] font-normal italic text-white leading-none">100%</span>
-                <span className="font-sans text-xs text-gray-400 uppercase tracking-[2px] font-medium">Clients</span>
-              </div>
-            </motion.div>
+              {heroStats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="flex min-w-0 flex-col items-center gap-1 rounded-xl border border-white/10 bg-white/[0.03] px-2 py-3 text-center md:items-start md:gap-2 md:rounded-none md:border-none md:bg-transparent md:px-0 md:py-0 md:text-left"
+                >
+                  <span className="font-serif text-[1.45rem] leading-none text-white sm:text-[1.8rem] md:text-[2.35rem]">{stat.value}</span>
+                  <span className="font-sans text-[0.54rem] font-medium uppercase leading-[1.35] tracking-[0.14em] text-gray-400 sm:text-[0.62rem] md:text-xs md:tracking-[0.22em]">{stat.label}</span>
+                </div>
+              ))}
+            </MotionDiv>
           </div>
         </div>
-      </motion.div>
+      </MotionDiv>
     </section>
   );
 };

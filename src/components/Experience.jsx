@@ -1,8 +1,12 @@
 import { motion } from 'framer-motion';
 import ParallaxSection from './ui/ParallaxSection';
 
+const MotionDiv = motion.div;
+const MotionH2 = motion.h2;
+const MotionSpan = motion.span;
+
 const TimelineItem = ({ year, role, company, desc, index }) => (
-  <motion.div 
+  <MotionDiv 
     className="relative mb-16 pl-8 group max-md:mb-12 max-md:pl-6 max-sm:mb-10 max-sm:pl-4"
     initial={{ opacity: 0, x: -20 }}
     whileInView={{ opacity: 1, x: 0 }}
@@ -18,7 +22,7 @@ const TimelineItem = ({ year, role, company, desc, index }) => (
       </div>
       <p className="font-sans text-base leading-relaxed text-gray-400 max-sm:text-[0.9rem] max-sm:leading-[1.6]">{desc}</p>
     </div>
-  </motion.div>
+  </MotionDiv>
 );
 
 const Experience = () => {
@@ -46,21 +50,21 @@ const Experience = () => {
   return (
     <ParallaxSection id="experience" className="relative py-20 px-8 min-h-screen flex flex-col justify-center max-lg:py-16 max-lg:px-8 max-md:py-16 max-md:px-6 max-md:min-h-0">
       <div className="text-center mb-16 max-md:mb-12">
-        <motion.span 
+        <MotionSpan 
           className="font-syne font-bold uppercase tracking-widest text-primary text-sm mb-4 inline-block"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
         >
           Career Path
-        </motion.span>
-        <motion.h2 
+        </MotionSpan>
+        <MotionH2 
           className="font-serif text-[3.5rem] font-bold text-white leading-[1.1] mb-2 max-md:text-[2.25rem] max-sm:text-[2rem]"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
         >
           Professional <span className="bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent">Journey</span>
-        </motion.h2>
+        </MotionH2>
       </div>
 
       <div className="relative max-w-[800px] mx-auto pl-8 max-md:pl-6 max-sm:pl-4">

@@ -3,6 +3,10 @@ import ParallaxSection from './ui/ParallaxSection';
 import { FaReact, FaNodeJs, FaGitAlt, FaFigma, FaDocker, FaAws } from 'react-icons/fa';
 import { SiNextdotjs, SiTypescript, SiTailwindcss, SiJavascript, SiGraphql, SiMongodb, SiPostgresql, SiPython, SiDjango, SiFirebase } from 'react-icons/si';
 
+const MotionDiv = motion.div;
+const MotionH2 = motion.h2;
+const MotionSpan = motion.span;
+
 const skills = [
   // Languages
   { name: 'JavaScript', icon: <SiJavascript />, color: '#F7DF1E', category: 'Language' },
@@ -37,26 +41,26 @@ const Skills = () => {
   return (
     <ParallaxSection id="skills" className="relative py-20 px-8 min-h-screen flex flex-col justify-center max-md:py-16 max-md:px-0 max-md:min-h-0">
       <div className="text-center mb-16 max-md:mb-6 max-md:px-4">
-        <motion.span 
+        <MotionSpan 
           className="font-syne font-bold uppercase tracking-widest text-primary text-sm mb-4 inline-block"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
         >
           Technologies
-        </motion.span>
-        <motion.h2 
+        </MotionSpan>
+        <MotionH2 
           className="font-serif text-[3.5rem] font-bold text-white leading-[1.1] mb-2 max-md:text-[1.75rem] max-md:mb-6"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
         >
           My Digital <span className="bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent">Arsenal</span>
-        </motion.h2>
+        </MotionH2>
       </div>
 
       <div className="grid grid-cols-2 gap-6 max-w-[1200px] mx-auto px-4 sm:grid-cols-3 lg:grid-cols-5 max-md:grid-cols-3 max-md:gap-2 max-md:px-3 max-sm:gap-1.5 max-sm:px-2">
         {skills.map((skill, index) => (
-          <motion.div 
+          <MotionDiv 
             key={skill.name}
             className={`relative bg-white/5 border border-white/5 rounded-2xl p-5 flex flex-col items-center justify-between gap-3 overflow-hidden cursor-pointer transition-all duration-400 min-h-[160px] group hover:bg-white/10 hover:border-white/20 hover:-translate-y-1 hover:shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5)] max-md:p-3 max-md:min-h-0 max-md:h-[100px] max-md:gap-1 max-md:rounded-[10px] max-md:backdrop-blur-sm max-sm:h-[95px] ${skill.mobileOnly ? 'hidden' : ''}`}
             initial={{ opacity: 0, y: 20 }}
@@ -74,7 +78,7 @@ const Skills = () => {
             </div>
             <span className="font-sans text-[0.7rem] text-gray-500 uppercase tracking-wider bg-white/5 px-2.5 py-1 rounded-full border border-white/5 transition-all duration-300 z-10 group-hover:text-gray-400 group-hover:border-white/10 group-hover:bg-white/5 max-md:text-[0.5rem] max-md:px-1.5 max-md:py-0.5 max-md:rounded max-md:bg-white/5 max-md:tracking-normal">{skill.category}</span>
             <div className="absolute top-1/2 left-1/2 w-[120%] h-[120%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0 blur-[40px] pointer-events-none transition-opacity duration-400 z-0 group-hover:opacity-15" style={{ background: skill.color }}></div>
-          </motion.div>
+          </MotionDiv>
         ))}
       </div>
     </ParallaxSection>

@@ -1,7 +1,11 @@
+import { SITE_NAME } from '../data/site';
+
 const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
   return (
-    <footer className="p-8 text-center text-gray-400 text-sm border-t border-white/5 bg-black">
-      <p>© 2025 Arjun. All Rights Reserved.</p>
+    <footer className="footer border-t border-white/5 bg-black p-8 text-center text-sm text-gray-400">
+      <p>© {currentYear} {SITE_NAME}. All rights reserved.</p>
     </footer>
   );
 };

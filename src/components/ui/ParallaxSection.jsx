@@ -1,21 +1,31 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
+
+const MotionDiv = motion.div;
 
 const ParallaxSection = ({ id, className = "", contentClassName = "", children }) => {
+  const shouldReduceMotion = useReducedMotion();
+
+  const animationProps = shouldReduceMotion
+    ? {}
+    : {
+        initial: { y: 36, opacity: 0, scale: 0.98 },
+        whileInView: { y: 0, opacity: 1, scale: 1 },
+        viewport: { margin: '0px 0px -80px 0px', once: true, amount: 0.12 },
+        transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
+      };
+
   return (
     <section 
       id={id} 
       className={`relative w-full ${className}`}
-      style={{ scrollMarginTop: '0px' }}
+      style={{ scrollMarginTop: '24px' }}
     >
-      <motion.div 
+      <MotionDiv 
         className={`relative w-full h-full ${contentClassName}`}
-        initial={{ y: 80, opacity: 0, scale: 0.92 }}
-        whileInView={{ y: 0, opacity: 1, scale: 1 }}
-        viewport={{ margin: "-100px", once: false, amount: 0.1 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
+        {...animationProps}
       >
         {children}
-      </motion.div>
+      </MotionDiv>
     </section>
   );
 };
