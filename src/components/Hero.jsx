@@ -9,7 +9,7 @@ const heroStats = [
   { value: '100%', label: 'Clients' },
 ];
 
-const ctaBaseClass = 'group relative inline-flex min-h-[50px] max-w-[260px] min-w-[148px] flex-1 cursor-pointer items-center justify-center gap-3 border px-5 py-3 text-[0.78rem] font-bold uppercase tracking-[0.16em] transition-all duration-300 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] [-webkit-tap-highlight-color:transparent] sm:min-h-[56px] sm:w-auto sm:max-w-none sm:min-w-0 sm:flex-none sm:px-10 sm:py-4 sm:text-base sm:tracking-widest -skew-x-[15deg] rounded-none';
+const ctaBaseClass = 'group relative inline-flex w-full min-h-[50px] max-w-[320px] min-w-0 cursor-pointer items-center justify-center gap-3 border px-5 py-3 text-[0.76rem] font-bold uppercase tracking-[0.14em] transition-all duration-300 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] [-webkit-tap-highlight-color:transparent] sm:min-h-[56px] sm:w-auto sm:max-w-none sm:min-w-0 sm:flex-none sm:px-10 sm:py-4 sm:text-base sm:tracking-widest -skew-x-[15deg] rounded-none';
 const MotionDiv = motion.div;
 const MotionSpan = motion.span;
 const MotionP = motion.p;
@@ -34,29 +34,29 @@ const Hero = ({ scrollToSection }) => {
   return (
     <section id="hero" ref={ref} className="relative overflow-hidden bg-black min-h-[100svh] md:min-h-screen">
       <MotionDiv 
-        className="relative z-10 flex min-h-[100svh] w-full flex-col gap-8 bg-black sm:gap-10 md:min-h-screen md:flex-row md:items-stretch md:gap-0"
+        className="relative z-10 flex min-h-[100svh] w-full flex-col gap-6 bg-black sm:gap-10 md:min-h-screen md:flex-row md:items-stretch md:gap-0"
         style={shouldReduceMotion ? undefined : { y, opacity }}
       >
         <div className="group relative flex w-full items-end justify-center overflow-hidden md:min-h-screen md:flex-1 md:items-center md:justify-end">
-          <div className="relative h-[47svh] min-h-[340px] max-h-[500px] w-full max-w-[800px] sm:h-[49svh] sm:min-h-[380px] sm:max-h-[560px] md:h-full md:min-h-screen md:max-h-none">
+          <div className="relative h-[40svh] min-h-[280px] max-h-[420px] w-full max-w-[800px] sm:h-[49svh] sm:min-h-[380px] sm:max-h-[560px] md:h-full md:min-h-screen md:max-h-none">
             <img
               src={heroImage}
               alt="Portfolio Portrait"
               fetchPriority="high"
               decoding="async"
               draggable="false"
-              className="h-full w-full object-cover object-[center_18%] opacity-[0.92] transition-transform duration-700 ease-out group-hover:scale-[1.02] sm:object-[center_16%] md:object-center"
+              className="h-full w-full object-cover object-[center_20%] opacity-[0.92] transition-transform duration-700 ease-out group-hover:scale-[1.02] sm:object-[center_16%] md:object-center"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/0 via-black/18 via-[64%] to-black/95 md:bg-gradient-to-r md:from-black/5 md:via-black/35 md:to-black"></div>
           </div>
         </div>
         
-        <div className="relative z-20 flex flex-1 items-start bg-black px-5 pb-10 pt-12 sm:px-8 sm:pb-14 sm:pt-14 md:items-center md:px-16 md:py-16">
-          <div className="mx-auto mt-6 flex w-full max-w-[680px] flex-col items-center text-center sm:mt-7 md:mt-0 md:mx-0 md:items-start md:text-left">
-            <h1 className="mb-4 max-w-full font-mono text-[clamp(2rem,10vw,6rem)] font-black italic uppercase leading-[0.86] tracking-[0.03em] text-white sm:mb-5 md:tracking-[0.08em]">
+        <div className="relative z-20 flex flex-1 items-start bg-black px-4 pb-8 pt-8 sm:px-8 sm:pb-14 sm:pt-14 md:items-center md:px-16 md:py-16">
+          <div className="mx-auto mt-2 flex w-full max-w-[680px] flex-col items-center text-center sm:mt-7 md:mt-0 md:mx-0 md:items-start md:text-left">
+            <h1 className="mb-4 max-w-full font-mono text-[clamp(1.75rem,9vw,5.2rem)] font-black italic uppercase leading-[0.88] tracking-[0.02em] text-white sm:mb-5 sm:tracking-[0.03em] md:tracking-[0.08em]">
               <span className="block whitespace-nowrap">
                 <MotionSpan 
-                  className="mr-3 inline-block"
+                  className="mr-2 inline-block sm:mr-3"
                   initial={{ x: 100, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
                   transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
@@ -83,7 +83,7 @@ const Hero = ({ scrollToSection }) => {
             </h1>
             
             <MotionP 
-              className="mb-5 max-w-[32rem] font-mono text-[0.95rem] font-light leading-7 text-gray-400 sm:mb-6 sm:text-base md:mb-10 md:text-xl"
+              className="mb-5 max-w-[22rem] font-mono text-[0.9rem] font-light leading-6 text-gray-400 sm:mb-6 sm:max-w-[32rem] sm:text-base sm:leading-7 md:mb-10 md:text-xl"
               initial={{ y: 30, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.9 }}
@@ -93,7 +93,7 @@ const Hero = ({ scrollToSection }) => {
             </MotionP>
 
             <MotionDiv 
-              className="order-3 flex w-full flex-row flex-wrap justify-center gap-3 md:order-none md:mb-10 md:justify-start md:gap-4"
+              className="order-3 flex w-full flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center md:order-none md:mb-10 md:justify-start md:gap-4"
               initial={{ y: 50, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.6, delay: 1.2 }}
@@ -115,7 +115,7 @@ const Hero = ({ scrollToSection }) => {
             </MotionDiv>
 
             <MotionDiv 
-              className="order-2 mb-6 grid w-full grid-cols-3 gap-2 border-t border-white/10 pt-5 sm:gap-3 md:order-none md:mb-0 md:pt-6"
+              className="order-2 mb-6 grid w-full max-w-[360px] grid-cols-3 gap-2.5 border-t border-white/10 pt-5 sm:max-w-none sm:gap-3 md:order-none md:mb-0 md:pt-6"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 1.5 }}
@@ -123,7 +123,7 @@ const Hero = ({ scrollToSection }) => {
               {heroStats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="flex min-w-0 flex-col items-center gap-1 rounded-xl border border-white/10 bg-white/[0.03] px-2 py-3 text-center md:items-start md:gap-2 md:rounded-none md:border-none md:bg-transparent md:px-0 md:py-0 md:text-left"
+                  className="flex min-w-0 min-h-[78px] flex-col items-center justify-center gap-1 rounded-xl border border-white/10 bg-white/[0.03] px-2 py-3 text-center md:min-h-0 md:items-start md:justify-start md:gap-2 md:rounded-none md:border-none md:bg-transparent md:px-0 md:py-0 md:text-left"
                 >
                   <span className="font-serif text-[1.45rem] leading-none text-white sm:text-[1.8rem] md:text-[2.35rem]">{stat.value}</span>
                   <span className="font-sans text-[0.54rem] font-medium uppercase leading-[1.35] tracking-[0.14em] text-gray-400 sm:text-[0.62rem] md:text-xs md:tracking-[0.22em]">{stat.label}</span>
