@@ -9,7 +9,7 @@ const heroStats = [
   { value: '100%', label: 'Clients' },
 ];
 
-const ctaBaseClass = 'group relative inline-flex w-full min-h-[50px] max-w-[320px] min-w-0 cursor-pointer items-center justify-center gap-3 border px-5 py-3 text-[0.76rem] font-bold uppercase tracking-[0.14em] transition-all duration-300 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] [-webkit-tap-highlight-color:transparent] sm:min-h-[56px] sm:w-auto sm:max-w-none sm:min-w-0 sm:flex-none sm:px-10 sm:py-4 sm:text-base sm:tracking-widest -skew-x-[15deg] rounded-none';
+const ctaBaseClass = 'group relative inline-flex w-full min-h-[50px] min-w-0 cursor-pointer items-center justify-center gap-3 border px-3 py-3 text-[0.66rem] font-bold uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] [-webkit-tap-highlight-color:transparent] -skew-x-[15deg] rounded-none sm:min-h-[54px] sm:px-4 sm:text-[0.72rem] sm:tracking-[0.12em] md:w-auto md:flex-none md:px-10 md:py-4 md:text-base md:tracking-widest';
 const MotionDiv = motion.div;
 const MotionSpan = motion.span;
 const MotionP = motion.p;
@@ -93,7 +93,7 @@ const Hero = ({ scrollToSection }) => {
             </MotionP>
 
             <MotionDiv 
-              className="order-3 flex w-full flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center md:order-none md:mb-10 md:justify-start md:gap-4"
+              className="order-3 grid w-full max-w-[360px] grid-cols-2 gap-3 sm:max-w-[420px] md:order-none md:mb-10 md:flex md:w-auto md:max-w-none md:justify-start md:gap-4"
               initial={{ y: 50, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.6, delay: 1.2 }}
@@ -102,15 +102,15 @@ const Hero = ({ scrollToSection }) => {
                 className={`${ctaBaseClass} border-none bg-white text-black hover:-translate-x-0.5 hover:-translate-y-1.5 hover:bg-white hover:text-black hover:shadow-[8px_8px_0px_#8B0000]`}
                 onClick={() => scrollToSection('work')}
               >
-                <span className="flex skew-x-[15deg] items-center gap-2">
-                  Explore Work <ArrowUpRight size={18} className="transition-transform duration-300 ease-out group-hover:translate-x-1" />
+                <span className="flex skew-x-[15deg] items-center justify-center gap-1.5 text-center md:gap-2">
+                  Explore Work <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-1 md:h-[18px] md:w-[18px]" />
                 </span>
               </button>
               <button 
                 className={`${ctaBaseClass} border border-white/30 bg-transparent text-white hover:-translate-x-0.5 hover:-translate-y-1.5 hover:border-[#8B0000] hover:bg-[#1a0505] hover:text-white hover:shadow-[8px_8px_0px_#8B0000]`}
                 onClick={() => scrollToSection('contact')}
               >
-                <span className="skew-x-[15deg]">Contact Me</span>
+                <span className="skew-x-[15deg] text-center">Contact Me</span>
               </button>
             </MotionDiv>
 

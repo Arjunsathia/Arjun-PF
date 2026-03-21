@@ -103,7 +103,7 @@ const Contact = () => {
         >
           <div className="mb-6 max-md:mb-3">
             <label className="block font-sans text-sm text-gray-400 mb-2 max-md:text-[0.8rem] max-md:mb-1">Your Name</label>
-            <input type="text" placeholder="John Doe" className="w-full bg-black/30 border border-white/10 rounded-xl px-5 py-4 font-sans text-white text-base transition-all duration-300 focus:outline-none focus:border-primary focus:bg-black/50 focus:shadow-[0_0_0_4px_rgba(224,74,74,0.1)] max-md:px-3.5 max-md:py-2.5 max-md:text-base max-md:rounded-lg" />
+            <input type="text" placeholder="John" className="w-full bg-black/30 border border-white/10 rounded-xl px-5 py-4 font-sans text-white text-base transition-all duration-300 focus:outline-none focus:border-primary focus:bg-black/50 focus:shadow-[0_0_0_4px_rgba(224,74,74,0.1)] max-md:px-3.5 max-md:py-2.5 max-md:text-base max-md:rounded-lg" />
           </div>
 
           <div className="mb-6 max-md:mb-3">
@@ -118,10 +118,10 @@ const Contact = () => {
 
           <button
             type="submit"
-            className="relative w-full px-10 py-5 text-base font-bold rounded-none cursor-pointer transition-all duration-300 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] font-sans tracking-widest inline-flex items-center justify-center gap-3 uppercase -skew-x-[15deg] bg-white text-black border-none hover:-skew-x-[15deg] hover:-translate-y-1.5 hover:-translate-x-0.5 hover:shadow-[8px_8px_0px_#8B0000] hover:bg-white hover:text-black group mt-4 max-md:skew-x-0 max-md:rounded-xl max-md:hover:translate-y-[-4px] max-md:hover:shadow-lg"
+            className="group relative mt-4 inline-flex w-full min-h-[50px] min-w-0 cursor-pointer items-center justify-center gap-3 border-none bg-white px-3 py-3 text-[0.66rem] font-bold uppercase tracking-[0.08em] text-black transition-all duration-300 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] -skew-x-[15deg] rounded-none sm:min-h-[54px] sm:px-4 sm:text-[0.72rem] sm:tracking-[0.12em] md:px-10 md:py-4 md:text-base md:tracking-widest hover:-translate-x-0.5 hover:-translate-y-1.5 hover:bg-white hover:text-black hover:shadow-[8px_8px_0px_#8B0000]"
           >
-            <span className="skew-x-[15deg] flex items-center gap-2 max-md:skew-x-0">
-              Send Message <Send size={18} className="transition-transform duration-300 ease-out group-hover:skew-x-[15deg] group-hover:translate-x-1" />
+            <span className="flex skew-x-[15deg] items-center justify-center gap-2 text-center">
+              Send Message <Send className="h-4 w-4 shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-1 md:h-[18px] md:w-[18px]" />
             </span>
           </button>
         </MotionForm>
